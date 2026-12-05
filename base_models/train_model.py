@@ -1,16 +1,9 @@
-# -*- coding: utf-8 -*-
-"""Unified training engine for the BDE / MH / VMH regression models.
+"""Unified training engine for the MH / BDFE / VMH regression models.
 
 step1  read data (descriptors + target column)
 step2  hyperopt hyper-parameter search with 10-fold CV
 step3  train the final model with the best parameters, evaluate,
        save the pickle and draw the result figures
-
-Usage:
-    python train_model.py --target BDFE --model RF
-    python train_model.py --target BDFE --model all              # 10 base models
-    python train_model.py --target BDFE --model all,stacking     # + StackingCVRegressor
-    python train_model.py --target VMH --model stacking         # requires base pkls
 """
 
 import argparse
@@ -24,7 +17,7 @@ import pandas as pd
 import yaml
 import matplotlib
 
-matplotlib.use("Agg")  # headless-safe (works on clusters / CI)
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from hyperopt import STATUS_OK, Trials, fmin, hp, tpe
@@ -44,7 +37,6 @@ def printlog(info):
 
 
 def deep_merge(base, override):
-    """Merge override into base (dicts only)."""
     out = dict(base)
     for key, value in override.items():
         if isinstance(value, dict) and isinstance(out.get(key), dict):
@@ -291,7 +283,7 @@ def build_registry(random_state=42):
 # core workflow
 # --------------------------------------------------------------------------
 def run_search(entry, x_train, y_train, kf, n_iter, early_stop, random_state):
-    """Hyperopt search with CV; returns (best, trials)."""
+    """Hyperopt search with CV."""
     from sklearn.model_selection import cross_val_score
 
     make = entry["make"]
@@ -317,8 +309,8 @@ def run_search(entry, x_train, y_train, kf, n_iter, early_stop, random_state):
         early_stop_fn=no_progress_loss(early_stop),
         rstate=np.random.RandomState(random_state),
     )
-    for trial in trials:
-        print(trial)
+    #for trial in trials:
+    #    print(trial)
     print("\n" + "Best params:", best)
     return best, trials
 
@@ -412,7 +404,7 @@ def plot_params_vs_mae(outdir, plot_cfg, trials, params):
 
 
 def run_model(cfg, registry, name):
-    """Run the full search-train-evaluate-plot workflow for one model."""
+
     import joblib
     from sklearn.model_selection import KFold, train_test_split
 
@@ -460,7 +452,7 @@ def run_model(cfg, registry, name):
 
 
 def run_stacking(cfg, registry):
-    """StackingCVRegressor using previously trained base-model pkls."""
+
     import joblib
     from sklearn.linear_model import LinearRegression
     from sklearn.model_selection import KFold, train_test_split, cross_val_score
