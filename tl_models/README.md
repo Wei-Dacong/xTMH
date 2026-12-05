@@ -1,11 +1,11 @@
-# Transfer/delta-learning of the pretrained BDFE model
+# Transfer/delta-learning of the Pretrained BDFE Model
 
 Adapting the pretrained XGB model (trained on `B3LYP-D3-BDFE` with the BDFE
 descriptor set) to predict the BDFE of **other functionals** (e.g. `wb97xd`, `M06`). 
 
 | Method | Note |
 |--------|------|
-| `tl` | **fine-tuning**: continue training the pretrained model on the target functional's data|
+| `tl` | **transfer learning**: continue training the pretrained model on the target functional's data|
 | `deltal` | **delta-learning**: learn the residual `BDE_<func> - pred(pretrained)`, reconstruct by adding the pretrained predictions back |
 
 **It requires a trained model as its input**, uses pre-split train/test files (subsets of the base train/test splits) and the OOS files.
@@ -13,7 +13,7 @@ descriptor set) to predict the BDFE of **other functionals** (e.g. `wb97xd`, `M0
 ## Required inputs
 
 1. **Pretrained model**: 
-   * `xgb_model.pkl` of the BDFE/XGB pipeline in `base_models`(default: `../base_models/results/BDFE/XGB/xgb_model.pkl`, override with `--pretrained`).
+   * `xgb_model.pkl` of the BDFE/XGB pipeline in `base_models/`(default: `../base_models/results/BDFE/XGB/xgb_model.pkl`, override with `--pretrained`).
 2. **Data directory** (default: `../data`, override with `--data-dir`):
    * `TMH_train_tl.csv` / `TMH_test_tl.csv` — the
      pre-split train/test sets **with the functional BDFE columns** added
