@@ -1,0 +1,62 @@
+# Bond dissociation free energy (BDE), unit: kcal/mol
+
+target: BDE
+
+data:
+  # Path relative to the models/ directory.
+  path: ../data/TMH_data.csv
+  target_column: BDFE
+  descriptors:
+    - PN-M
+    - CR-M
+    - GN-M
+    - LTrans
+    - CN
+    - EA-M
+    - X
+    - Q
+    - P
+    - N
+    - H
+    - O
+    - EA-Si
+    - S
+    - EA-S
+    - EN-S
+    - B
+    - EN-C
+    - EN-B
+    - EA-B
+    - F
+    - EN-F
+    - EA-F
+    - EA-H
+    - EN-H
+
+split:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 10
+
+search:
+  n_iter: 200            # max hyperopt evaluations
+  early_stop: 40         # no_progress_loss patience
+
+sklearnex: true          # Intel sklearn acceleration 
+
+stacking:
+  base_models: [KNN, GPR, LGBM, RF, XGB]
+
+output:
+  dir: results/BDFE
+  pkl_name: "{model}_model.pkl"
+  pkl_case: lower        
+  stacking_pkl: SR_model.pkl
+
+plot:
+  xlabel: "ML BDFE (kcal/mol)"
+  ylabel: "DFT BDFE (kcal/mol)"
+  hist_xlabel: "Prediction Error (kcal/mol)"
+  mae_ylabel: "MAE (kcal/mol)"
+
+model_overrides: {}

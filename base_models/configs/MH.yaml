@@ -1,0 +1,52 @@
+# M-H bond length, unit: Å
+
+target: MH
+
+data:
+  # Path relative to the models/ directory.
+  path: ../data/TMH_data.csv
+  target_column: MH
+  descriptors:
+    - GN-M
+    - PN-M
+    - EN-M
+    - dVE-M
+    - LTrans
+    - CN
+    - P
+    - Q
+    - H
+    - N
+    - X
+    - EA-Si
+    - B
+    - S
+    - VE-C
+    - F
+
+split:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 10
+
+search:
+  n_iter: 200
+  early_stop: 40
+
+sklearnex: true
+
+stacking:
+  base_models: [KNN, GPR, LGBM, RF, XGB]  
+
+output:
+  dir: results/MH
+  pkl_name: "{model}_model.pkl"
+  pkl_case: lower
+  stacking_pkl: SR_model.pkl
+
+plot:
+  xlabel: "ML $r_{M-H}$ (Å)"
+  ylabel: "DFT $r_{M-H}$ (Å)"
+  hist_xlabel: "Prediction Error (Å)"
+  mae_ylabel: "MAE (Å)"
+     

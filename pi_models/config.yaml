@@ -1,0 +1,6 @@
+base_method: gxtb
+mode: delta
+use_base_energy: True
+n_folds: 5   # number of KFold splits
+exclude_metals: [Ta]   # exclude molecules containing these metals (not part of the best_params signature)
+exclude_digit_ids: False   # drop molecules whose ID contains digits: variants are excluded when a base name exists, otherwise one per group is kept (01 > 10 > smallest suffix; not part of the best_params signature)

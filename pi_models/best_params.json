@@ -1,0 +1,150 @@
+{
+  "XGB": {
+    "gxtb|delta|true": {
+      "subsample": 0.9,
+      "reg_lambda": 10,
+      "reg_alpha": 0.001,
+      "n_estimators": 500,
+      "min_child_weight": 1,
+      "max_depth": 7,
+      "learning_rate": 0.1,
+      "gamma": 0,
+      "colsample_bytree": 0.8
+    },
+    "gxtb|direct|true": {
+      "subsample": 0.9,
+      "reg_lambda": 10,
+      "reg_alpha": 0.001,
+      "n_estimators": 500,
+      "min_child_weight": 1,
+      "max_depth": 7,
+      "learning_rate": 0.1,
+      "gamma": 0,
+      "colsample_bytree": 0.8
+    },
+    "gxtb|direct|false": {
+      "subsample": 0.9,
+      "reg_lambda": 10,
+      "reg_alpha": 0,
+      "n_estimators": 500,
+      "min_child_weight": 1,
+      "max_depth": 7,
+      "learning_rate": 0.2,
+      "gamma": 0.1,
+      "colsample_bytree": 0.7
+    },
+    "gxtb|delta|false": {
+      "subsample": 0.9,
+      "reg_lambda": 0.1,
+      "reg_alpha": 0.1,
+      "n_estimators": 300,
+      "min_child_weight": 3,
+      "max_depth": 7,
+      "learning_rate": 0.05,
+      "gamma": 0.5,
+      "colsample_bytree": 0.8
+    },
+    "orbmolv2_opt|direct|false": {
+      "subsample": 0.9,
+      "reg_lambda": 10,
+      "reg_alpha": 0,
+      "n_estimators": 500,
+      "min_child_weight": 1,
+      "max_depth": 7,
+      "learning_rate": 0.2,
+      "gamma": 0.1,
+      "colsample_bytree": 0.7
+    },
+    "orbmolv2_opt|direct|true": {
+      "subsample": 0.7,
+      "reg_lambda": 1,
+      "reg_alpha": 0.01,
+      "n_estimators": 500,
+      "min_child_weight": 1,
+      "max_depth": 7,
+      "learning_rate": 0.1,
+      "gamma": 0,
+      "colsample_bytree": 0.8
+    },
+    "orbmolv2_opt|delta|false": {
+      "subsample": 0.9,
+      "reg_lambda": 10,
+      "reg_alpha": 0.001,
+      "n_estimators": 500,
+      "min_child_weight": 1,
+      "max_depth": 7,
+      "learning_rate": 0.1,
+      "gamma": 0,
+      "colsample_bytree": 0.8
+    },
+    "orbmolv2_opt|delta|true": {
+      "subsample": 0.9,
+      "reg_lambda": 10,
+      "reg_alpha": 0,
+      "n_estimators": 500,
+      "min_child_weight": 1,
+      "max_depth": 7,
+      "learning_rate": 0.2,
+      "gamma": 0.1,
+      "colsample_bytree": 0.7
+    }
+  },
+  "RF": {
+    "gxtb|delta|false": {
+      "n_estimators": 200,
+      "min_samples_split": 10,
+      "min_samples_leaf": 2,
+      "max_features": null,
+      "max_depth": 50
+    },
+    "gxtb|delta|true": {
+      "n_estimators": 200,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": null,
+      "max_depth": null
+    },
+    "gxtb|direct|true": {
+      "n_estimators": 500,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "max_depth": 20
+    },
+    "gxtb|direct|false": {
+      "n_estimators": 500,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "max_depth": 20
+    },
+    "orbmolv2_opt|direct|false": {
+      "n_estimators": 500,
+      "min_samples_split": 5,
+      "min_samples_leaf": 1,
+      "max_features": null,
+      "max_depth": 50
+    },
+    "orbmolv2_opt|direct|true": {
+      "n_estimators": 500,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "max_depth": 20
+    },
+    "orbmolv2_opt|delta|false": {
+      "n_estimators": 200,
+      "min_samples_split": 10,
+      "min_samples_leaf": 1,
+      "max_features": null,
+      "max_depth": 50
+    },
+    "orbmolv2_opt|delta|true": {
+      "n_estimators": 200,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": null,
+      "max_depth": null
+    }
+  }
+}

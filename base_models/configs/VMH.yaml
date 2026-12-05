@@ -1,0 +1,64 @@
+# M-H vibration (vM-H), unit: cm-1
+
+target: VMH
+
+data:
+  # Path relative to the models/ directory.
+  path: ../data/TMH_data.csv
+  target_column: VMH
+  descriptors:
+    - EA-M
+    - GN-M
+    - VE-M
+    - LTrans
+    - EN-M
+    - CN
+    - dVE-M
+    - P
+    - Q
+    - H
+    - N
+    - X
+    - O
+    - EA-Si
+    - S
+    - B
+    - VE-C
+    - F
+    - AW-M
+
+split:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 10
+
+search:
+  n_iter: 200
+  early_stop: 40
+
+sklearnex: true        
+
+stacking:
+  base_models: [KNN, GPR, LGBM, RF, XGB]
+
+output:
+  dir: results/VMH
+  pkl_name: "{model}_model.pkl"
+  pkl_case: upper        
+  stacking_pkl: SR_model.pkl
+
+plot:
+  xlabel: 'ML $v_{M-H}$ ($cm^{-1}$)'
+  ylabel: 'DFT $v_{M-H}$ ($cm^{-1}$)'
+  hist_xlabel: "Prediction Error ($cm^{-1}$)"
+  mae_ylabel: "MAE ($cm^{-1}$)"
+
+model_overrides:
+  KRR:
+    space:
+      alpha: {type: loguniform, low: -23, high: 20}
+      gamma: {type: loguniform, low: -23, high: 20}
+      degree: {type: loguniform, low: -23, high: 20}
+  XGB:
+    space:
+      learning_rate: {type: uniform, low: 0.1, high: 0.3}
