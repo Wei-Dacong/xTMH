@@ -1,4 +1,4 @@
-# Physics-informed Learning for BDFE predictions
+# Physics-informed Learning for BDFE Predictions
 
 Standalone pipeline that studies how well tree-based models (RF & XGB) can
 reproduce BDFE predictions based on semi-empirical method `gxtb` or machine learning potential `orbmol`. 
@@ -72,7 +72,7 @@ python summarize_kfold_logs.py --last 4 --out last_run.csv
 
 ## Data
 
-* `TMH_data_pi.csv` — training molecules; contains an `ID` column, a
+* `TMH_data_pi.csv` — training and test sets; contains an `ID` column, a
   `Metal` column, the target `BDFE`, every baseline column in use, and
   the descriptor columns.
 * `oos_data.csv` — out-of-sample molecules, same columns.
