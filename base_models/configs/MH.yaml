@@ -1,9 +1,9 @@
-# M-H bond length, unit: Å
+# M-H bond length (MH), unit: Å
 
 target: MH
 
 data:
-  # Path relative to the models/ directory.
+  # Path relative to the base_models/ directory.
   path: ../data/TMH_data.csv
   target_column: MH
   descriptors:

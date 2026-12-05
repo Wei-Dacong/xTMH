@@ -1,9 +1,9 @@
-# Bond dissociation free energy (BDE), unit: kcal/mol
+# Bond dissociation free energy (BDFE), unit: kcal/mol
 
-target: BDE
+target: BDFE
 
 data:
-  # Path relative to the models/ directory.
+  # Path relative to the base_models/ directory.
   path: ../data/TMH_data.csv
   target_column: BDFE
   descriptors:

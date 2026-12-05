@@ -1,9 +1,9 @@
-# M-H vibration (vM-H), unit: cm-1
+# M-H vibration (VMH), unit: cm-1
 
 target: VMH
 
 data:
-  # Path relative to the models/ directory.
+  # Path relative to the base_models/ directory.
   path: ../data/TMH_data.csv
   target_column: VMH
   descriptors:
