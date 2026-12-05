@@ -1,19 +1,6 @@
 """
-Transfer learning / delta-learning of the pretrained BDFE XGB model
+Transfer/delta-learning of the pretrained BDFE XGB model
 to other functionals.
-
-The pretrained model (trained on B3LYP-D3-BDFE with the BDFE descriptor set) 
-is adapted to the BDFE of another functional (e.g. wb97xd, M06) in one of two ways:
-
-  tl      fine-tune: continue training the pretrained model on the target
-          functional's data;
-  deltal  delta-learning: learn the residual  BDFE_<func> - pred(pretrained)
-          with hyperopt, and reconstruct predictions by adding the pretrained
-          prediction back.
-
-Usage:
-    python train_transfer.py --method tl --func wb97xd
-    python train_transfer.py --method deltal --func M06
 """
 
 import argparse
@@ -31,7 +18,7 @@ from hyperopt.early_stop import no_progress_loss
 
 BASE_DIR = Path(__file__).resolve().parent
 
-# BDE descriptor set (identical to the models/BDFE pipeline)
+# BDFE descriptor set (identical to the base_models/BDFE pipeline)
 FEAT = ["PN-M", "CR-M", "GN-M", "LTrans", "CN", "EA-M", "X", "Q", "P", "N",
         "H", "O", "EA-Si", "S", "EA-S", "EN-S", "B", "EN-C", "EN-B", "EA-B",
         "F", "EN-F", "EA-F", "EA-H", "EN-H"]
@@ -49,7 +36,6 @@ RANDOM_STATE = 42
 
 
 def load_data(data_dir, func):
-    """Return x/y for train, test and the OOS set, for the given functional."""
     train = pd.read_csv(Path(data_dir) / "TMH_train_tl.csv")
     test = pd.read_csv(Path(data_dir) / "TMH_test_tl.csv")
     oos = pd.read_csv(Path(data_dir) / "oos_data.csv")
@@ -73,7 +59,7 @@ def evaluate(model, x, y, label):
 
 
 # --------------------------------------------------------------------------
-# method 1: transfer learning (fine-tuning)
+# method 1: transfer learning
 # --------------------------------------------------------------------------
 def run_tl(args):
     x_train, x_test, y_train, y_test, x_oos, y_oos = load_data(args.data_dir, args.func)
@@ -206,7 +192,7 @@ def main():
                              "and oos_data.csv "
                              "(default: %(default)s)")
     parser.add_argument("--pretrained", default="../base_models/results/BDFE/XGB/xgb_model.pkl",
-                        help="pretrained BDFE XGBoost model (default: %(default)s)")
+                        help="pretrained BDFE XGB model (default: %(default)s)")
     parser.add_argument("--n-iter", type=int, default=150,
                         help="hyperopt iterations for deltal (default: %(default)s)")
     parser.add_argument("--outdir", default="results",
